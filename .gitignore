@@ -1,0 +1,90 @@
+# Allow only code and requirement files (in any folder)
+!*.py
+!*.ipynb
+!*.txt
+!*.md
+!*.env
+!*.js
+!*.json
+
+
+# But ignore all folders explicitly
+!Test_code/
+
+# Ignore audio files
+*.mp3
+*.wav
+*.ogg
+*.flac
+*.m4a
+
+# Ignore image files
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.svg
+*.webp
+*.tiff
+
+# Ignore other common binary or media files
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.pdf
+*.zip
+
+# Explicit ignores (in case some escaped)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE configs
+.idea/
+*.iml
+
+# Cache, temp files
+*.pkl
+*.duckdb
+cache/
+.cache/
+*.log
+
+# Exported results
+Copy_of_Exported_results_*.csv
+Copy_of_Exported_results_*.xlsx
+~$Copy_of_Exported_results_*
+
+# Local models and folders
+/local_model/
+/chroma_db/
+/uploaded_docs/
+/model/
+/.files
+
+# Virtual environments
+/pdf_image/
+/static/
+# Environment
+.env
+.venv/
+venv/
+env/
+.env*
+*.env
+.files/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# System-specific files
+.DS_Store
+Thumbs.db
+
+!logo.png
+!favicon.png
+!favicon_192.png
+!logo_light.png
+!logo_dark.png

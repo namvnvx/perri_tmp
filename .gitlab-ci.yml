@@ -1,0 +1,78 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  TAG_COMMIT: $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_NAME:$CI_COMMIT_SHORT_SHA
+  TAG_LATEST: $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_NAME:latest
+  DOCKERFILE_PATH: Dockerfile
+
+build_job:
+  stage: build
+  image: docker:latest
+  tags:
+    - "132"
+  variables:
+    DOCKERFILE_PATH: ./Dockerfile
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: ""
+
+  services:
+    - docker:dind
+    
+  rules:
+    - if: '$CI_COMMIT_REF_NAME == "main"'
+      changes:
+        - src/**/*
+        - backend/**/*
+        - Dockerfile
+        - requirements.txt
+    - when: manual
+
+  script:
+    - echo "$TAG_LATEST"
+    - echo $CI_REGISTRY_PASSWORD | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
+    - docker build -f $DOCKERFILE_PATH --tag "$TAG_COMMIT" .
+    - docker push $TAG_COMMIT
+    - if [ "$CI_COMMIT_REF_NAME" == "main" ]; then
+    - docker tag $TAG_COMMIT $TAG_LATEST
+    - docker push $TAG_LATEST
+    - fi
+
+deploy_job:
+  stage: deploy
+  needs:
+    - build_job
+
+  tags:
+    - "132"
+
+  image: alpine:3.23.0
+
+  # Nam - test
+  rules:
+  - if: '$CI_COMMIT_REF_NAME == "main"'
+    changes:
+      - k8s/**/*
+
+  - if: '$CI_COMMIT_REF_NAME == "main"'
+  - when: never
+
+  script:
+    - apk add kubectl gettext --no-cache
+    - kubectl version --client
+    - export KUBECONFIG=$KUBE_CONFIG
+    - kubectl get nodes
+    - echo "Build stage completed."
+
+    - kubectl get namespace perri || kubectl create namespace perri
+
+    - kubectl -n perri create secret docker-registry gitlab-registry-secret --docker-server="$CI_REGISTRY" --docker-username="$CI_REGISTRY_USER" --docker-password="$CI_REGISTRY_PASSWORD" --dry-run=client -o yaml | kubectl -n perri apply -f -
+    - TAG=$CI_COMMIT_SHORT_SHA envsubst < k8s/deployment.yaml | kubectl apply -n perri -f -
+    - kubectl get pods --namespace=perri
+    # - kubectl rollout status deployment/perri-gpu-deployment --namespace=perri --timeout=2m
+
+    - kubectl apply -f k8s/ingress.yaml --namespace=perri
+  # only:
+  #   - main

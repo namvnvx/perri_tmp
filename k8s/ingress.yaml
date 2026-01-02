@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: perri-ingress
+  namespace: perri
+  annotations:
+    kubernetes.io/ingress.class: "traefik"
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  tls:
+    - hosts:
+        - perri.ppj-international.com
+      secretName: ppj-tls
+
+  rules:
+    - host: perri.ppj-international.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: perri-gpu-service
+                port:
+                  number: 80

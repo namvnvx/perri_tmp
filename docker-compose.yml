@@ -1,0 +1,45 @@
+services:
+  ppj-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ppj-assistant
+    environment:
+      - PYTHONUNBUFFERED=1
+      - OAUTH_GOOGLE_CLIENT_ID=445494786689-ckun1oqjp7lsbcglsabqddg6d6ohicig.apps.googleusercontent.com
+      - OAUTH_GOOGLE_CLIENT_SECRET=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
+      - CHAINLIT_AUTH_SECRET=Q0/BW*Rf4byozj1v*JUiF~6vhSz4,RQyh7Gi@w0QAA3@os3ZxDvnwbe4LIqX=~FI
+      - CHAINLIT_URL=https://tutorial.ppj-international.com
+
+      - GOOGLE_API_KEY=AIzaSyB0jiKcVVPAV6CxiiPgd2pXK6W3TycZLoY
+
+      - SUPABASE_SERVICE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50dHB2eHhsa2FpdnlwbHFncGl0Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NDM2ODQyMSwiZXhwIjoyMDY5OTQ0NDIxfQ.pxyUqgZ6dj-SxgSZcOMNkEXnFFDXoDOBRirOFkqc98U
+      - SUPABASE_URL=https://nttpvxxlkaivyplqgpit.supabase.co
+      - DATABASE_URL=postgresql+asyncpg://postgres.nttpvxxlkaivyplqgpit:qqYR1IEYwYk6ZE1E@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres
+      - OPENROUTER_API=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
+      - HR_DATABASE=postgresql://phat:phat%4012345@172.16.39.132:5432/hrdb_test
+      - LLM_MODEL=google/gemini-2.5-flash
+      # - TEXT_DB_DIR=./chroma_db/PDF_Combined
+      # - IMAGE_DIR=./public/pdf_image
+#      - VIRTUAL_HOST=tutorial.ppj-international.com
+#      - CERT_NAME=ppj-cert-2025
+#      - VIRTUAL_PORT=8000
+
+    volumes:
+      # - ./chroma_db:/app/chroma_db
+#     - /home/nmtruong/downloads/Copy_of_Exported_results_2025-07-08_10-19-51.xlsx:/app/Copy_of_Exported_results_2025-07-08_10-19-51.xlsx:ro
+#     - /home/nmtruong/downloads/public:/app/public:ro
+#     - /home/nmtruong/downloads/model:/app/model:ro
+      - ./Copy_of_Exported_results.xlsx:/app/Copy_of_Exported_results.xlsx:ro
+      - ./public:/app/public:ro
+      - ./model:/app/model:ro
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+#    networks:
+#      - proxy
+#
+#networks:
+#  proxy:
+#    name: nginx-network
+#    external: true

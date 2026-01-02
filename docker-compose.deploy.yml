@@ -1,0 +1,57 @@
+
+services:
+  perry-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: perry-assistant
+    environment:
+      - PYTHONUNBUFFERED=1
+      - OAUTH_GOOGLE_CLIENT_ID=807117718688-uqtkhseg0n8ubpgoeofoq5ub4a07r5c8.apps.googleusercontent.com
+      - OAUTH_GOOGLE_CLIENT_SECRET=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
+      - CHAINLIT_AUTH_SECRET=Q0/BW*Rf4byozj1v*JUiF~6vhSz4,RQyh7Gi@w0QAA3@os3ZxDvnwbe4LIqX=~FI
+      - CHAINLIT_URL=https://perri.ppj-international.com
+
+      - GOOGLE_API_KEY=AIzaSyB0jiKcVVPAV6CxiiPgd2pXK6W3TycZLoY
+
+      - SUPABASE_URL=https://nttpvxxlkaivyplqgpit.supabase.co
+      - SUPABASE_SERVICE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50dHB2eHhsa2FpdnlwbHFncGl0Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NDM2ODQyMSwiZXhwIjoyMDY5OTQ0NDIxfQ.pxyUqgZ6dj-SxgSZcOMNkEXnFFDXoDOBRirOFkqc98U
+
+      - DATABASE_URL=postgresql+asyncpg://postgres.nttpvxxlkaivyplqgpit:qqYR1IEYwYk6ZE1E@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres
+
+      - OPENROUTER_API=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
+      - HR_DATABASE=postgresql://phat:phat%4012345@172.16.39.132:5432/hrdb_test
+      - LLM_MODEL=google/gemini-2.5-flash
+      - TOOL_URL=https://ehljlzfaxvbykeodqbfv.supabase.co
+      - TOOL_SERVICE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVobGpsemZheHZieWtlb2RxYmZ2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NTY3MTUyNiwiZXhwIjoyMDcxMjQ3NTI2fQ.bL14_IDZc78aJKZrF1Pmi7vNGO3V4aocshf4clupZg0
+
+      - FPT_API_KEY=sk-3Xl10AZbuutamihyJVQD_A
+      - FPT_URL=https://mkp-api.fptcloud.com
+
+      # - IMAGE_DIR=./public/pdf_image
+      - VIRTUAL_HOST=perry.ppj-international.com
+      - CERT_NAME=ppj-cert-2025
+      - VIRTUAL_PORT=8000
+    extra_hosts:
+      - "n8n.ppj-international.com:172.16.39.132"
+      - "gitlab.ppj-international.com:172.16.39.135"
+
+
+    volumes:
+      - /home/nmtruong/downloads/public/pdf:/app/public/pdf:ro
+      - /home/nmtruong/downloads/public/pdf_image:/app/public/pdf_imgs:ro
+      - /home/nmtruong/downloads/model:/app/model:ro
+#      - ./public:/app/public
+#      - ./model:/app/model
+#    # ports:
+    #   - "8000:8000"
+    expose:
+      - 8000
+    restart: unless-stopped
+    networks:
+     - proxy
+
+networks:
+ proxy:
+   name: nginx-network
+   external: true

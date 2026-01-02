@@ -1,0 +1,550 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://garment-api:8000/process-techpack",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "customer_name",
+              "value": "={{ $json.customer_name ?? $json.body.customer_name }}"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "pdf_file",
+              "inputDataFieldName": "techpack"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        160,
+        -16
+      ],
+      "id": "194d4e88-4cd7-4a24-a5e9-7d9959931995",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "respondWith": "binary",
+        "responseDataSource": "set",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        384,
+        -16
+      ],
+      "id": "0e5770d2-d4c9-441f-8a5e-04a5175ad5e5",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "path": "techpack-extract-tool",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -96,
+        576
+      ],
+      "id": "8ffd5f03-15c3-4f69-acab-946ddbfb216c",
+      "name": "Webhook UI",
+      "webhookId": "441b476c-a493-4165-b32a-4b52a62c38d9"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1040,
+        576
+      ],
+      "id": "390dc8bd-9d7b-4dcf-92dc-4efd17202311",
+      "name": "Respond to Webhook UI"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://garment-api:8000/transform-costing",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "customer_name",
+              "value": "={{ $json.body.customer_name }}"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "excel_file",
+              "inputDataFieldName": "excel_file"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        160,
+        208
+      ],
+      "id": "f484b1f2-be8d-4445-b7ee-8d684e14ecb3",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "respondWith": "binary",
+        "responseDataSource": "set",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        384,
+        208
+      ],
+      "id": "3c029d68-c792-4992-9e24-84df6dd86f36",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "transform-costing",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -64,
+        208
+      ],
+      "id": "e9efb57f-5906-4860-9fc9-1644b5456e87",
+      "name": "Transform-Costing",
+      "webhookId": "6ad208c3-5982-4911-95fc-ce798fbc4125"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "techpack-extract",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -64,
+        -16
+      ],
+      "id": "e4d1e14b-fceb-435a-b62a-2db9f3df6d0e",
+      "name": "Techpack-Process",
+      "webhookId": "6ad208c3-5982-4911-95fc-ce798fbc4125"
+    },
+    {
+      "parameters": {
+        "url": "=http://garment-api:8000/customers-transform",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        128,
+        384
+      ],
+      "id": "7b61773c-c386-4869-a3f8-f994fc3fc76b",
+      "name": "Get Customers Transform"
+    },
+    {
+      "parameters": {
+        "url": "=http://garment-api:8000/customers-techpack",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        128,
+        576
+      ],
+      "id": "ac231d67-d328-4b1a-a875-bd8c10588339",
+      "name": "Get Customers Techpack"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        352,
+        560
+      ],
+      "id": "8d2491bb-837e-4a00-80ce-a6a4a989ab3f",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# Loop over input items and add a new field called 'myNewField' to the JSON of each one\nresult = {}\nfor idx, item in enumerate(_input.all()):\n    if idx == 0:\n        key = 'transform_customers'\n    elif idx == 1:\n        key = 'techpack_customers'\n    elif idx == 2:\n        key = 'po_customers'\n    result[key] = item.json.available_customers\n  \nreturn result"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        576
+      ],
+      "id": "601734ce-a07f-43a9-8f8c-77fd7d22ae24",
+      "name": "Code in Python (Beta)"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "extract-po-commit",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -64,
+        -208
+      ],
+      "id": "c7af1300-d23d-435c-8827-1d3e7cab6156",
+      "name": "PO-Process",
+      "webhookId": "6ad208c3-5982-4911-95fc-ce798fbc4125"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://po-commit-main:8000/extract-po-commit",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "customer_name",
+              "value": "={{ $('PO-Process').item.json.body.customer_name }}"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "zip_file",
+              "inputDataFieldName": "=zip_file"
+            },
+            {
+              "name": "number_sheet",
+              "value": "={{ $('PO-Process').item.json.body.number_sheet }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        -208
+      ],
+      "id": "b3140e78-fc3b-42c0-be16-854f3739012e",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "respondWith": "binary",
+        "responseDataSource": "set",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        800,
+        -208
+      ],
+      "id": "02e0703b-c6d6-4aac-a8e2-011d4b080c32",
+      "name": "Respond to Webhook2"
+    },
+    {
+      "parameters": {
+        "url": "http://po-commit-service:8000/supported-customers",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        128,
+        784
+      ],
+      "id": "65e55acf-917c-493d-9465-b6d1d689a6b3",
+      "name": "Get Customers POCommit"
+    },
+    {
+      "parameters": {
+        "jsCode": "// const inputData = $input.first()\n\n// let result = []\n\n// Object.entries(inputData.binary).forEach(b => {\n//   result.push({\n//     json:  inputData.json,\n//     binary: {\n//       file: b[1]\n//     }\n//   })\n// })\n\n// return result\n\nconst inputData = $input.first();   // 1 item chứa nhiều file binary\n\nconst binaries = {};\nconst keys = [];\n\n// inputData.binary: { file, file_1, file_2, ... }\nObject.entries(inputData.binary).forEach(([origKey, bin], index) => {\n  const newKey = `data_${index}`;   // data_0, data_1, data_2, ...\n  binaries[newKey] = bin;\n  keys.push(newKey);\n});\n\nreturn [{\n  json: {\n    binary_keys: keys.join(','),    // \"data_0,data_1,data_2\"\n  },\n  binary: binaries,                 // { data_0: {...}, data_1: {...}, ... }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        144,
+        -208
+      ],
+      "id": "e2d04ddc-93e6-45d9-a8d8-b416fda9e175",
+      "name": "one item for binary files"
+    },
+    {
+      "parameters": {
+        "operation": "compress",
+        "binaryPropertyName": "={{ Object.keys($binary).join(',') }}",
+        "fileName": "compress.zip",
+        "binaryPropertyOutput": "zip_file"
+      },
+      "type": "n8n-nodes-base.compression",
+      "typeVersion": 1.1,
+      "position": [
+        352,
+        -208
+      ],
+      "id": "02156c1e-2a90-4279-ac73-e03045eede33",
+      "name": "Compression"
+    },
+    {
+      "parameters": {
+        "html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\" />\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>PPJ Automation Tools</title>\n<style>\n  body {\n    font-family: \"Segoe UI\", Arial, sans-serif;\n    background-color: #f4f6f8;\n    margin: 0;\n    padding: 40px;\n  }\n\n  .container {\n    max-width: 650px;\n    margin: 0 auto;\n    background: #fff;\n    padding: 30px;\n    border-radius: 10px;\n    box-shadow: 0 4px 15px rgba(0,0,0,0.1);\n  }\n\n  h1 {\n    text-align: center;\n    color: #333;\n    margin-bottom: 20px;\n  }\n\n  .api-selector {\n    display: flex;\n    justify-content: center;\n    gap: 10px;\n    margin-bottom: 25px;\n    flex-wrap: wrap;\n  }\n\n  .api-selector button {\n    background-color: #e9ecef;\n    color: #333;\n    border: none;\n    padding: 10px 16px;\n    font-size: 15px;\n    border-radius: 6px;\n    cursor: pointer;\n    transition: all 0.2s ease;\n  }\n\n  .api-selector button.active {\n    background-color: #007bff;\n    color: #fff;\n  }\n\n  .form-group {\n    margin-bottom: 18px;\n  }\n\n  label {\n    display: block;\n    font-weight: 600;\n    margin-bottom: 5px;\n    color: #444;\n  }\n\n  select, input[type=\"file\"] {\n    width: 100%;\n    padding: 10px 12px;\n    font-size: 15px;\n    border-radius: 5px;\n    border: 1px solid #ccc;\n    box-sizing: border-box;\n  }\n\n  button[type=\"submit\"] {\n    background-color: #007bff;\n    color: #fff;\n    border: none;\n    padding: 12px 20px;\n    font-size: 16px;\n    border-radius: 6px;\n    width: 100%;\n    cursor: pointer;\n    transition: 0.2s;\n  }\n\n  button[type=\"submit\"]:hover { background-color: #0056b3; }\n  button:disabled { background-color: #6c757d; cursor: not-allowed; }\n\n  .loading { display: none; text-align: center; margin-top: 15px; }\n  .result { display: none; margin-top: 15px; padding: 15px; border-radius: 5px; }\n  .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }\n  .error { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }\n</style>\n</head>\n<body>\n  <div class=\"container\">\n    <h1>🚀 PPJ Automation Tools</h1>\n\n    <!-- 🔘 API selector -->\n    <div class=\"api-selector\">\n      <button id=\"extractTab\" class=\"active\">🧾 Techpack Extract</button>\n      <button id=\"transformTab\">🔄 Transform Costing</button>\n      <button id=\"poCommitTab\">🧵 POCommit Extract</button>\n    </div>\n\n    <!-- 🧩 Techpack Extract Form -->\n    <form id=\"extractForm\" enctype=\"multipart/form-data\">\n      <div class=\"form-group\">\n        <label for=\"customer1\">Customer Name:</label>\n        <select id=\"customer1\" name=\"customer_name\" required>\n          <option value=\"\">Select a customer</option>\n          {{ $input.first().json.techpack_customers\n              .map(c => {\n                  const readable = c.replace(/([a-z])([A-Z])/g, '$1 $2');\n                  return `<option value=\"${c}\">${readable}</option>`;\n              })\n              .join('') \n          }}\n        </select>\n      </div>\n\n      <div class=\"form-group\">\n        <label for=\"techpack\">Techpack PDF:</label>\n        <input type=\"file\" id=\"techpack\" name=\"techpack\" accept=\".pdf\" required />\n      </div>\n\n      <button type=\"submit\" id=\"extractBtn\">Upload and Process</button>\n      <div class=\"loading\" id=\"extractLoading\">Processing... Please wait.</div>\n      <div class=\"result\" id=\"extractResult\"></div>\n    </form>\n\n    <!-- 🧩 Transform Costing Form -->\n    <form id=\"transformForm\" style=\"display:none\" enctype=\"multipart/form-data\">\n      <div class=\"form-group\">\n        <label for=\"customer2\">Customer Name:</label>\n        <select id=\"customer2\" name=\"customer_name\" required>\n          <option value=\"\">Select a customer</option>\n             {{ $input.first().json.transform_customers\n                  .map(c => {\n                      const readable = c.replace(/([a-z])([A-Z])/g, '$1 $2');\n                      return `<option value=\"${c}\">${readable}</option>`;\n                  })\n                  .join('') \n              }}\n        </select>\n      </div>\n\n      <div class=\"form-group\">\n        <label for=\"excelFile\">Costing Excel File:</label>\n        <input type=\"file\" id=\"excelFile\" name=\"excel_file\" accept=\".xlsx\" required />\n      </div>\n\n      <button type=\"submit\" id=\"transformBtn\">Transform to Costing</button>\n      <div class=\"loading\" id=\"transformLoading\">Transforming... Please wait.</div>\n      <div class=\"result\" id=\"transformResult\"></div>\n    </form>\n\n    <!-- 🆕 🧩 POCommit Extract Form -->\n    <form id=\"poCommitForm\" style=\"display:none\" enctype=\"multipart/form-data\">\n      <div class=\"form-group\">\n        <label for=\"customer3\">Customer Name:</label>\n        <select id=\"customer3\" name=\"customer_name\" required>\n          <option value=\"\">Select a customer</option>\n            {{ $input.first().json.po_customers\n                ? $input.first().json.po_customers\n                    .map(c => {\n                        const readable = c.replace(/([a-z])([A-Z])/g, '$1 $2');\n                        return `<option value=\"${c}\">${readable}</option>`;\n                    })\n                    .join('')\n                : ''\n            }}\n        </select>\n      </div>\n\n      <div class=\"form-group\">\n        <label for=\"poFiles\">PO Files:</label>\n        <input type=\"file\" id=\"poFiles\" name=\"pdf_files\" accept=\"pdf\" multiple required />\n      </div>\n\n      <!-- Chọn số sheet trong file output -->\n        <div class=\"form-group\">\n            <label for=\"sheetCount\">Số sheet trong file kết quả:</label>\n            <select id=\"sheetCount\" name=\"number_sheet\" required>\n                <option value=\"1\">1 sheet</option>\n                <!-- Option 2 sheet sẽ được thêm bằng JS khi customer = ANF -->\n            </select>\n         </div>\n\n      <button type=\"submit\" id=\"poCommitBtn\">Extract PO Commit</button>\n      <div class=\"loading\" id=\"poCommitLoading\">Extracting... Please wait.</div>\n      <div class=\"result\" id=\"poCommitResult\"></div>\n    </form>\n  </div>\n\n  <script>\n    // === UI Toggle ===\n    const extractTab = document.getElementById('extractTab');\n    const transformTab = document.getElementById('transformTab');\n    const poCommitTab = document.getElementById('poCommitTab');\n\n    const extractForm = document.getElementById('extractForm');\n    const transformForm = document.getElementById('transformForm');\n    const poCommitForm = document.getElementById('poCommitForm');\n\n    const customer3Select = document.getElementById('customer3');\n    const sheetCountSelect = document.getElementById('sheetCount');\n\n    // Tạo sẵn option 2 sheet để add/remove\n    const sheet2Option = new Option('2 sheets', '2');\n    function updateSheetOptions() {\n        const customer = customer3Select.value;\n        if (customer === 'ANF') {\n            // Nếu là ANF và chưa có option 2 sheet thì thêm vào\n            const has2 = Array.from(sheetCountSelect.options).some(\n                (opt) => opt.value === '2'\n            );\n            if (!has2) {\n                sheetCountSelect.add(sheet2Option);\n            }\n        } else {\n            // Không phải ANF → remove option 2 sheet nếu đang có\n            const idx = Array.from(sheetCountSelect.options).findIndex(\n                (opt) => opt.value === '2'\n            );\n            if (idx !== -1) {\n                // Nếu đang chọn 2 sheet mà chuyển sang customer khác → reset về 1\n                if (sheetCountSelect.value === '2') {\n                    sheetCountSelect.value = '1';\n                }\n                sheetCountSelect.remove(idx);\n            }\n        }\n    }\n\n    function showForm(formName) {\n        // forms\n        extractForm.style.display   = formName === 'extract'   ? 'block' : 'none';\n        transformForm.style.display = formName === 'transform' ? 'block' : 'none';\n        poCommitForm.style.display  = formName === 'poCommit'  ? 'block' : 'none';\n\n        // tabs\n        extractTab.classList.toggle('active', formName === 'extract');\n        transformTab.classList.toggle('active', formName === 'transform');\n        poCommitTab.classList.toggle('active', formName === 'poCommit');\n    }\n\n    extractTab.addEventListener('click', () => showForm('extract'));\n    transformTab.addEventListener('click', () => showForm('transform'));\n    poCommitTab.addEventListener('click', () => showForm('poCommit'));\n\n    // default tab\n    showForm('extract');\n\n    // Change option num_sheet when choose anf customer\n    customer3Select.addEventListener('change', updateSheetOptions);\n    updateSheetOptions();\n\n    // === Common API Handler ===\n    async function handleApi(form, url, fileName, loadingEl, resultEl, btn) {\n        resultEl.style.display = 'none';\n        resultEl.className = 'result';\n        btn.disabled = true;\n        loadingEl.style.display = 'block';\n\n        try {\n            const formData = new FormData(form);\n            const response = await fetch(url, { method: 'POST', body: formData });\n\n            if (!response.ok) throw new Error(await response.text()); // Handle non-OK responses\n\n            // Check if the response body is empty (handle no content in response)\n            const contentType = response.headers.get('Content-Type') || '';\n            const isEmptyResponse = contentType.includes('application/json') && response.status === 200;\n\n            if (isEmptyResponse) {\n                throw new Error(\"Received empty response or an error in the processing.\");\n            }\n\n            // --- Detect file info ---\n            const contentDisposition = response.headers.get('Content-Disposition');\n            let finalFileName = fileName;\n\n            if (contentDisposition) {\n                const match = contentDisposition.match(/filename=\"?(.+)\"?/);\n                if (match) finalFileName = match[1];\n            }\n\n            const blob = await response.blob();\n\n            // Check if the blob is empty\n            if (blob.size === 0) {\n                throw new Error('The file is empty.');\n            }\n\n            \n            // // 🧩 Auto-fix extension if missing\n            // const isZip = contentType.includes('zip') || finalFileName.toLowerCase().endsWith('.zip');\n            // if (!contentDisposition) {\n            //   const ext = isZip ? '.zip' : '.xlsx';\n            //   if (!finalFileName.toLowerCase().endsWith(ext)) finalFileName += ext;\n            // }\n\n            // --- Trigger download ---\n            const dlUrl = window.URL.createObjectURL(blob);\n            triggerDownload(dlUrl, finalFileName);\n\n            const fileType = contentType.includes('zip') ? '📦 ZIP archive' : '📊 Excel file';\n            resultEl.className = 'result success';\n            resultEl.innerHTML = `\n              ✅ Success! ${fileType} ready: <strong>${finalFileName}</strong><br>\n            `;\n        } catch (err) {\n            resultEl.className = 'result error';\n            resultEl.textContent = '❌ ' + err.message;\n        } finally {\n            loadingEl.style.display = 'none';\n            resultEl.style.display = 'block';\n            btn.disabled = false;\n        }\n    }\n\n    function triggerDownload(dlUrl, fileName) {\n        const a = document.createElement('a');\n        a.href = dlUrl;\n        a.download = fileName;\n        a.click();\n    }\n\n    // === Extract Techpack API ===\n    extractForm.addEventListener('submit', e => {\n        e.preventDefault();\n        const pdf = extractForm.techpack.files[0];\n        const name = pdf ? pdf.name.replace(/\\.pdf$/i, '') + '.xlsx' : 'result.xlsx';\n        handleApi(\n            extractForm,\n            'https://n8n.ppj-international.com/webhook/techpack-extract',\n            name,\n            extractLoading,\n            extractResult,\n            extractBtn\n        );\n    });\n\n    // === Transform Costing API ===\n    transformForm.addEventListener('submit', e => {\n        e.preventDefault();\n        const excel = transformForm.excel_file.files[0];\n        const baseName = excel ? excel.name.replace(/\\.xlsx$/i, '') : 'costing_transformed';\n        const defaultName = baseName + '_BuyerCosting';\n        \n        handleApi(\n            transformForm,\n            'https://n8n.ppj-international.com/webhook/transform-costing',\n            defaultName,\n            transformLoading,\n            transformResult,\n            transformBtn\n        );\n    });\n\n    // === POCommit Extract API ===\n    poCommitForm.addEventListener('submit', e => {\n        e.preventDefault();\n        const customerName = poCommitForm.customer_name.value || 'UNKNOWN';\n\n        const formDataDebug = new FormData(poCommitForm);\n        for (const [key, value] of formDataDebug.entries()) {\n        console.log(\n            'FormData key:', key, '->',\n            value instanceof File\n                ? `File: ${value.name}, size=${value.size}`\n                : value\n        );\n    }\n      \n        const now = new Date();\n        const pad = (n) => String(n).padStart(2, '0');\n        const timestamp = [\n            now.getFullYear(),\n            pad(now.getMonth() + 1),\n            pad(now.getDate()),\n            pad(now.getHours()),\n            pad(now.getMinutes()),\n            pad(now.getSeconds())\n        ].join('');\n\n        // Làm sạch customer_name để gọn trong filename (bỏ khoảng trắng, ký tự lạ)\n        const safeCustomer = customerName\n            .trim()\n            .toUpperCase()\n            .replace(/\\s+/g, '_')     // khoảng trắng -> _\n            .replace(/[^A-Za-z0-9_-]/g, ''); // bỏ ký tự đặc biệt\n        const defaultName = `exported-${safeCustomer}-${timestamp}`;\n\n        handleApi(\n            poCommitForm,\n            'https://n8n.ppj-international.com/webhook/extract-po-commit',\n            defaultName,\n            poCommitLoading,\n            poCommitResult,\n            poCommitBtn\n        );\n    });\n  </script>\n</body>\n</html>"
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        800,
+        576
+      ],
+      "id": "4707481c-8385-4df9-bdc1-0068c04e42ac",
+      "name": "HTML_new1"
+    }
+  ],
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook UI": {
+      "main": [
+        [
+          {
+            "node": "Get Customers Transform",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Customers Techpack",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Customers POCommit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transform-Costing": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Techpack-Process": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Customers Transform": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Customers Techpack": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code in Python (Beta)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in Python (Beta)": {
+      "main": [
+        [
+          {
+            "node": "HTML_new1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PO-Process": {
+      "main": [
+        [
+          {
+            "node": "one item for binary files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Customers POCommit": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "one item for binary files": {
+      "main": [
+        [
+          {
+            "node": "Compression",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compression": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML_new1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook UI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "ac546c8363afedfdaf338e1fc73636b4c29806ab39b7a6d38300618d7987594b"
+  }
+}

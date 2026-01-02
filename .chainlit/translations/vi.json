@@ -1,0 +1,214 @@
+{
+    "common": {
+        "actions": {
+            "cancel": "Hủy thao tác",
+            "confirm": "Xác nhận",
+            "continue": "Tiếp tục",
+            "goBack": "Quay lại",
+            "reset": "Reset",
+            "submit": "Gửi"
+        },
+        "status": {
+            "loading": "Loading...",
+            "error": {
+                "default": "Đã xảy ra lỗi",
+                "serverConnection": "Không thể kết nối đến server"
+            }
+        }
+    },
+    "auth": {
+        "login": {
+            "title": "Xin vui lòng đăng nhập để sử dụng",
+            "form": {
+                "email": {
+                    "label": "Email",
+                    "required": "email không được để trống"
+                },
+                "password": {
+                    "label": "Mật khẩu",
+                    "required": "mật khẩu không được để trống"
+                },
+                "actions": {
+                    "signin": "Đăng nhập"
+                },
+                "alternativeText": {
+                    "or": "Hoặc"
+                }
+            },
+            "errors": {
+                "default": "Không thể đăng nhập",
+                "signin": "Thử đăng nhập bằng tài khoản khác",
+                "oauthSignin": "Thử đăng nhập bằng tài khoản khác",
+                "redirectUriMismatch": "The redirect URI is not matching the oauth app configuration",
+                "oauthCallback": "Thử đăng nhập bằng tài khoản khác",
+                "oauthCreateAccount": "Thử đăng nhập bằng tài khoản khác",
+                "emailCreateAccount": "Thử đăng nhập bằng tài khoản khác",
+                "callback": "Thử đăng nhập bằng tài khoản khác",
+                "oauthAccountNotLinked": "To confirm your identity, sign in with the same account you used originally",
+                "emailSignin": "Không thể gửi email",
+                "emailVerify": "Xin vui lòng xác nhận email, email mới đã được gửi",
+                "credentialsSignin": "Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin đăng nhập",
+                "sessionRequired": "Xin vui lòng đăng nhập để sử dụng"
+            }
+        },
+        "provider": {
+            "continue": "Tiếp tục với {{provider}}"
+        }
+    },
+    "chat": {
+        "input": {
+            "placeholder": "Nhập câu hỏi",
+            "actions": {
+                "send": "Gửi câu hỏi",
+                "stop": "Dừng",
+                "attachFiles": "Đính kèm file"
+            }
+        },
+        "speech": {
+            "start": "Bắt đầu thu âm",
+            "stop": "Dừng thu âm",
+            "connecting": "Đang kết nối"
+        },
+        "fileUpload": {
+            "dragDrop": "Kéo thả file tại đây",
+            "browse": "Browse Files",
+            "sizeLimit": "Giới hạn:",
+            "errors": {
+                "failed": "Tải lên thất bại",
+                "cancelled": "Đã hủy đăng tải file"
+            }
+        },
+        "messages": {
+            "status": {
+                "using": "",
+                "used": ""
+            },
+            "actions": {
+                "copy": {
+                    "button": "Copy to clipboard",
+                    "success": "Copied!"
+                }
+            },
+            "feedback": {
+                "positive": "Hữu ích",
+                "negative": "Không hữu ích",
+                "edit": "Điều chỉnh phản hồi",
+                "dialog": {
+                    "title": "Thêm bình luận",
+                    "submit": "Gửi phản hồi"
+                },
+                "status": {
+                    "updating": "Đang cập nhật",
+                    "updated": "Phản hồi đã được cập nhật"
+                }
+            }
+        },
+        "history": {
+            "title": "Last Inputs",
+            "empty": "Such empty...",
+            "show": "Show history"
+        },
+        "settings": {
+            "title": "Settings panel"
+        },
+        "watermark": "Câu trả lời có thể không chính xác. Luôn kiểm tra lại thông tin."
+    },
+    "threadHistory": {
+        "sidebar": {
+            "title": "Past Chats",
+            "filters": {
+                "search": "Tìm kiếm",
+                "placeholder": "Tìm kiếm cuộc hội thoại..."
+            },
+            "timeframes": {
+                "today": "Hôm nay",
+                "yesterday": "Hôm trước",
+                "previous7days": "7 trước",
+                "previous30days": "30 ngày trước"
+            },
+            "empty": "No threads found",
+            "actions": {
+                "close": "Đóng sidebar",
+                "open": "Mở sidebar"
+            }
+        },
+        "thread": {
+            "untitled": "Hội thoại chưa có tiêu đề",
+            "menu": {
+                "rename": "Đổi tên",
+                "delete": "Xóa"
+            },
+            "actions": {
+                "delete": {
+                    "title": "Xác nhận xóa",
+                    "description": "Việc này sẽ xóa các tin nhắn trong thread này. Không thể hoàn tác",
+                    "success": "Chat đã được xóa",
+                    "inProgress": "Đang xóa chat"
+                },
+                "rename": {
+                    "title": "Đổi tên Thread",
+                    "description": "Nhập tên mới cho thread",
+                    "form": {
+                        "name": {
+                            "label": "Tên",
+                            "placeholder": "Nhập tên mới"
+                        }
+                    },
+                    "success": "Thread đã được đặt lại tên!",
+                    "inProgress": "Đang đặt lại tên thread"
+                }
+            }
+        }
+    },
+    "navigation": {
+        "header": {
+            "chat": "Chat",
+            "readme": "Perri",
+            "theme": {
+                "light": "Light Theme",
+                "dark": "Dark Theme",
+                "system": "Follow System"
+            }
+        },
+        "newChat": {
+            "button": "Chat mới",
+            "dialog": {
+                "title": "Tạo Chat mới",
+                "description": "Việc này sẽ xóa lịch sử chat hiện tại. Bạn có muốn tiếp tục không?",
+                "tooltip": "Chat mới"
+            }
+        },
+        "user": {
+            "menu": {
+                "settings": "Settings",
+                "settingsKey": "S",
+                "apiKeys": "API Keys",
+                "logout": "Đăng xuất"
+            }
+        }
+    },
+    "apiKeys": {
+        "title": "Cần có API Keys",
+        "description": "Để sử dụng, các API keys sau cần được cung cấp.",
+        "success": {
+            "saved": "Lưu thành công"
+        }
+    },
+    "alerts": {
+        "info": "Info",
+        "note": "Note",
+        "tip": "Tip",
+        "important": "Quan trọng",
+        "warning": "Cảnh báo",
+        "caution": "Chú ý",
+        "debug": "Debug",
+        "example": "Ví dụ",
+        "success": "Thành công",
+        "help": "Help",
+        "idea": "Idea",
+        "pending": "Pending",
+        "security": "Security",
+        "beta": "Beta",
+        "best-practice": "Best Practice"
+    }
+}

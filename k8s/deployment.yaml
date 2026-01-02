@@ -1,0 +1,95 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: perri
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: perri
+  name: perri-gpu-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: perri-gpu-app
+  template:
+    metadata:
+      labels:
+        app: perri-gpu-app
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: k3s-gpu
+      containers:
+        - name: perri-gpu-container
+          image: registry.ppj-international.com:5050/ppj-solution/ai-assistant/main:$TAG
+          imagePullPolicy: Always
+          env:
+            - name: LLM_MODEL
+              value: "google/gemini-2.5-flash"
+            - name: OPENROUTER_API
+              value: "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"
+            - name: SUPABASE_URL
+              value: "https://nttpvxxlkaivyplqgpit.supabase.co"
+            - name: SUPABASE_SERVICE_KEY
+              value: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im50dHB2eHhsa2FpdnlwbHFncGl0Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NDM2ODQyMSwiZXhwIjoyMDY5OTQ0NDIxfQ.pxyUqgZ6dj-SxgSZcOMNkEXnFFDXoDOBRirOFkqc98U"
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: OAUTH_GOOGLE_CLIENT_ID
+              value: "807117718688-uqtkhseg0n8ubpgoeofoq5ub4a07r5c8.apps.googleusercontent.com"
+            - name: OAUTH_GOOGLE_CLIENT_SECRET
+              value: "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"
+            - name: CHAINLIT_AUTH_SECRET
+              value: "Q0/BW*Rf4byozj1v*JUiF~6vhSz4,RQyh7Gi@w0QAA3@os3ZxDvnwbe4LIqX=~FI"
+            - name: CHAINLIT_URL
+              value: "https://perri.ppj-international.com"
+            - name: GOOGLE_API_KEY
+              value: "AIzaSyB0jiKcVVPAV6CxiiPgd2pXK6W3TycZLoY"
+            - name: DATABASE_URL
+              value: "postgresql+asyncpg://postgres.nttpvxxlkaivyplqgpit:qqYR1IEYwYk6ZE1E@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres"
+            - name: HR_DATABASE
+              value: "postgresql://phat:phat%4012345@172.16.39.132:5432/hrdb_test"
+            - name: TOOL_URL
+              value: "https://ehljlzfaxvbykeodqbfv.supabase.co"
+            - name: TOOL_SERVICE_KEY
+              value: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVobGpsemZheHZieWtlb2RxYmZ2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NTY3MTUyNiwiZXhwIjoyMDcxMjQ3NTI2fQ.bL14_IDZc78aJKZrF1Pmi7vNGO3V4aocshf4clupZg0"
+            - name: FPT_API_KEY
+              value: "sk-3Xl10AZbuutamihyJVQD_A"
+            - name: FPT_URL
+              value: "https://mkp-api.fptcloud.com"
+            
+          ports:
+            - containerPort: 8000
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: pdf-volume
+              mountPath: /app/public/pdf
+              readOnly: true
+            - name: pdf-imgs-volume
+              mountPath: /app/public/pdf_imgs
+              readOnly: true
+      imagePullSecrets:
+        - name: gitlab-registry-secret
+      volumes:
+        - name: pdf-volume
+          hostPath:
+            path: /home/mkphat/downloads/public/pdf
+            type: Directory
+        - name: pdf-imgs-volume
+          hostPath:
+            path: /home/mkphat/downloads/public/pdf_image
+            type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: perri
+  name: perri-gpu-service
+spec:
+  selector:
+    app: perri-gpu-app
+  ports:
+    - port: 80
+      targetPort: 8000 # TargetPort phải là containerPort của ứng dụng

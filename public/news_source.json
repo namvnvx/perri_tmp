@@ -1,0 +1,34 @@
+{
+  "domestic": [
+    {
+      "name": "VnExpress",
+      "rss": "https://vnexpress.net/rss/tin-moi-nhat.rss"
+    },
+    {
+      "name": "Tuổi Trẻ",
+      "rss": "https://tuoitre.vn/rss/tin-moi-nhat.rss"
+    },
+    {
+      "name": "Thanh Niên",
+      "rss": "https://thanhnien.vn/rss/home.rss"
+    },
+    {
+      "name": "VietnamPlus",
+      "rss": "https://en.vietnamplus.vn/rss/home.rss"
+    }
+  ],
+  "international": [
+    {
+      "name": "BBC News",
+      "rss": "https://feeds.bbci.co.uk/news/rss.xml"
+    },
+    {
+      "name": "The New York Times",
+      "rss": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml"
+    },
+    {
+      "name": "The Guardian",
+      "rss": "https://www.theguardian.com/world/rss"
+    }
+  ]
+}

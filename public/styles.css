@@ -1,0 +1,141 @@
+/* =========================
+   TOKENS
+   ========================= */
+:root {
+  --t: 0.65s;     /* theme switch / các surface lớn */
+  --t-1: 0.3s;   /* hover/click thường */
+  --te: ease;
+}
+
+/* =========================
+   ROOT SURFACE (theme switch mượt)
+   ========================= */
+html, body, #root {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  transition: background-color var(--t) var(--te), color var(--t) var(--te);
+}
+
+/* =========================
+   GLOBAL SAFE TRANSITIONS
+   - Không transition transform/layout để tránh "bay"
+   - Không transition background shorthand để tránh flicker
+   ========================= */
+*, *::before, *::after {
+  transition-property:
+    background-color,
+    color,
+    border-color,
+    box-shadow,
+    opacity,
+    outline-color,
+    fill,
+    stroke;
+  transition-duration: var(--t-1);
+  transition-timing-function: var(--te);
+}
+
+/* =========================
+   EXCLUDE: Radix portal/popover/tooltip/menu
+   ========================= */
+[data-radix-popper-content-wrapper],
+[data-radix-portal],
+[role="tooltip"],
+[role="dialog"],
+[role="menu"],
+[role="listbox"] {
+  transition: none !important;
+}
+
+/* =========================
+   INPUT / TEXTAREA / SELECT
+   - Hover nhẹ
+   - Click không khung (no outline/ring)
+   ========================= */
+input,
+textarea,
+select {
+  border-radius: calc(var(--radius) - 0.6rem);
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+
+  outline: none !important;
+  box-shadow: none !important;
+
+  transition-duration: var(--t-1);
+}
+
+/* Hover nhẹ: chỉ đổi viền + shadow rất mỏng */
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: hsl(var(--primary) / 0.35);
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.15);
+  opacity: 0.98;
+}
+
+/* Focus/Click: giữ phẳng, không viền nổi/khung */
+input:focus,
+textarea:focus,
+select:focus,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: hsl(var(--border)) !important; /* giữ nguyên border nhẹ */
+  opacity: 1;
+}
+
+/* Nếu bạn muốn "không thấy border luôn" khi focus, đổi dòng trên thành:
+   border-color: transparent !important;
+*/
+
+/* =========================
+   Radix input wrappers (nếu có)
+   ========================= */
+[data-radix-input],
+[data-radix-textarea] {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================
+   Chainlit chat input (thường textarea nằm trong bar riêng)
+   - Hover nhẹ trên cả thanh input
+   - Focus không ring
+   ========================= */
+.cl-chat-input {
+  border-radius: var(--radius);
+  transition-duration: var(--t-1);
+}
+
+.cl-chat-input:hover {
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.12);
+}
+
+.cl-chat-input textarea {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.cl-chat-input textarea:focus,
+.cl-chat-input textarea:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+[data-testid="chat-profile-description"] {
+  display: none;
+}
+
+/* =========================
+   Reduced motion
+   ========================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

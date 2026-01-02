@@ -1,0 +1,124 @@
+{
+  "custom_fonts": [],
+  "variables": {
+    "light": {
+      "--background": "33 28% 93%",
+      "--foreground": "213 100% 27%",
+
+      "--card": "0 0% 100%",
+      "--card-foreground": "213 100% 27%",
+
+      "--popover": "33 28% 93%",
+      "--popover-foreground": "213 100% 27%",
+
+      "--primary": "10 79% 56%",
+      "--primary-foreground": "33 28% 93%",
+
+      "--secondary": "6 54% 89%",
+      "--secondary-foreground": "10 79% 56%",
+
+      "--muted": "6 30% 95%",
+      "--muted-foreground": "213 40% 50%",
+
+      "--accent": "6 54% 89%",
+      "--accent-foreground": "10 79% 56%",
+
+      "--destructive": "0 84% 60%",
+      "--destructive-foreground": "0 0% 98%",
+
+      "--border": "7 86% 83%",
+      "--input": "7 86% 83%",
+      "--ring": "10 79% 56%",
+
+      "--chart-1": "10 79% 56%",
+      "--chart-2": "213 100% 27%",
+      "--chart-3": "6 54% 89%",
+      "--chart-4": "7 86% 83%",
+      "--chart-5": "33 28% 93%",
+
+      "--sidebar-background": "0 0% 96.7%",
+      "--sidebar-foreground": "213 100% 27%",
+      "--sidebar-primary": "10 79% 56%",
+      "--sidebar-primary-foreground": "33 28% 93%",
+      "--sidebar-accent": "6 54% 89%",
+      "--sidebar-accent-foreground": "10 79% 56%",
+      "--sidebar-border": "7 86% 83%",
+      "--sidebar-ring": "10 79% 56%",
+
+      "--font-sans": "Geist, ui-sans-serif, sans-serif, system-ui",
+      "--font-serif": "Castoro, ui-serif, serif",
+      "--font-mono": "Google Sans Code, ui-monospace, monospace",
+
+      "--radius": "1.5rem",
+
+      "--shadow-2xs": "0px 4px 10px 0px hsl(240 30% 25% / 0.06)",
+      "--shadow-xs": "0px 4px 10px 0px hsl(240 30% 25% / 0.06)",
+      "--shadow-sm": "0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 1px 2px -1px hsl(240 30% 25% / 0.12)",
+      "--shadow": "0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 1px 2px -1px hsl(240 30% 25% / 0.12)",
+      "--shadow-md": "0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 2px 4px -1px hsl(240 30% 25% / 0.12)",
+      "--shadow-lg": "0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 4px 6px -1px hsl(240 30% 25% / 0.12)",
+      "--shadow-xl": "0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 8px 10px -1px hsl(240 30% 25% / 0.12)",
+      "--shadow-2xl": "0px 4px 10px 0px hsl(240 30% 25% / 0.30)"
+    },
+
+    "dark": {
+      "--background": "300 100% 5%",
+      "--foreground": "21 78% 92%",
+
+      "--card": "266 61% 18%",
+      "--card-foreground": "21 78% 92%",
+
+      "--popover": "300 100% 5%",
+      "--popover-foreground": "21 78% 92%",
+
+      "--primary": "5 39% 79%",
+      "--primary-foreground": "300 100% 5%",
+
+      "--secondary": "288 36% 26%",
+      "--secondary-foreground": "21 78% 92%",
+
+      "--muted": "288 36% 26%",
+      "--muted-foreground": "328 26% 42%",
+
+      "--accent": "288 36% 26%",
+      "--accent-foreground": "21 78% 92%",
+
+      "--destructive": "0 62% 30%",
+      "--destructive-foreground": "0 0% 98%",
+
+      "--border": "288 36% 26%",
+      "--input": "288 36% 26%",
+      "--ring": "5 39% 79%",
+
+      "--chart-1": "5 39% 79%",
+      "--chart-2": "328 26% 42%",
+      "--chart-3": "288 36% 26%",
+      "--chart-4": "266 61% 18%",
+      "--chart-5": "21 78% 92%",
+
+      "--sidebar-background": "315 100% 1%",
+      "--sidebar-foreground": "21 78% 92%",
+      "--sidebar-primary": "5 39% 79%",
+      "--sidebar-primary-foreground": "300 100% 5%",
+      "--sidebar-accent": "288 36% 26%",
+      "--sidebar-accent-foreground": "21 78% 92%",
+      "--sidebar-border": "288 36% 26%",
+      "--sidebar-ring": "5 39% 79%",
+
+      "--font-sans": "Geist, ui-sans-serif, sans-serif, system-ui",
+      "--font-serif": "Castoro, ui-serif, serif",
+      "--font-mono": "Google Sans Code, ui-monospace, monospace",
+
+      "--radius": "1.5rem",
+
+      "--shadow-2xs": "0px 4px 10px 0px hsl(240 30% 25% / 0.06)",
+      "--shadow-xs": "0px 4px 10px 0px hsl(240 30% 25% / 0.06)",
+      "--shadow-sm": "0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 1px 2px -1px hsl(240 30% 25% / 0.12)",
+      "--shadow": "0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 1px 2px -1px hsl(240 30% 25% / 0.12)",
+      "--shadow-md": "0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 2px 4px -1px hsl(240 30% 25% / 0.12)",
+      "--shadow-lg": "0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 4px 6px -1px hsl(240 30% 25% / 0.12)",
+      "--shadow-xl": "0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 8px 10px -1px hsl(240 30% 25% / 0.12)",
+      "--shadow-2xl": "0px 4px 10px 0px hsl(240 30% 25% / 0.30)"
+    }
+  }
+}
